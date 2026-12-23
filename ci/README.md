@@ -23,7 +23,7 @@ GG_BUILD_SYCL=1 bash ./ci/run.sh ./tmp/results ./tmp/mnt
 GG_BUILD_MUSA=1 bash ./ci/run.sh ./tmp/results ./tmp/mnt
 
 # with PPU support (PPU_SDK defaults to /usr/local/PPU_SDK)
-GG_BUILD_PPU=1 bash ./ci/run.sh ./tmp/results ./tmp/mnt
+GG_BUILD_HGGC=1 bash ./ci/run.sh ./tmp/results ./tmp/mnt
 
 # etc.
 ```

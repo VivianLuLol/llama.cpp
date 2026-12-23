@@ -28,7 +28,7 @@ on:
       'ggml/src/*',
       'ggml/src/ggml-cpu/**',
       'ggml/src/ggml-cuda/**',
-      'ggml/src/ggml-ppu/**'
+      'ggml/src/ggml-hggc/**'
     ]
 
 cache-mode: none
@@ -78,5 +78,9 @@ jobs:
       - name: Test
         id: ggml-ci
         run: |
+          # export PPU_SDK="${PPU_SDK:-/usr/local/PPU_SDK}"
+          # export PATH="${PPU_SDK}/bin:${PATH}"
+          # export LD_LIBRARY_PATH="${PPU_SDK}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+
           # models are pre-downloaded on the runner under /data/llama-ci/mnt/models
-          GG_BUILD_PPU=1 bash ./ci/run.sh /data/llama-ci/results /data/llama-ci/mnt
+          GG_BUILD_HGGC=1 bash ./ci/run.sh /data/llama-ci/results /data/llama-ci/mnt
