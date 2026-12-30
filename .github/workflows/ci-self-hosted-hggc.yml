@@ -75,10 +75,10 @@ jobs:
 
       - name: Setup HGGC SDK
         run: |
-          HGGC_SDK="${HGGC_SDK:-/usr/local/PPU_SDK}"
-          echo "HGGC_SDK=${HGGC_SDK}" >> "$GITHUB_ENV"
-          echo "${HGGC_SDK}/bin" >> "$GITHUB_PATH"
-          echo "LD_LIBRARY_PATH=${HGGC_SDK}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" >> "$GITHUB_ENV"
+          PPU_SDK="${PPU_SDK:-/usr/local/PPU_SDK}"
+          echo "PPU_SDK=${PPU_SDK}" >> "$GITHUB_ENV"
+          echo "${PPU_SDK}/bin" >> "$GITHUB_PATH"
+          echo "LD_LIBRARY_PATH=${PPU_SDK}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" >> "$GITHUB_ENV"
 
       - name: Test
         id: ggml-ci
